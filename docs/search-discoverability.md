@@ -1,11 +1,11 @@
 # Search discoverability
 
-Canonical personal entity: https://anshdeepofficial1.vercel.app/about#person
+Canonical personal entity: https://anshdeepofficial1.tech/about#person
 
 The about page describes the owner; project detail pages link to it and to their public repositories. No invented awards, reviews, or headshot.
 
 After production deployment:
-1. Verify the URL-prefix property https://anshdeepofficial1.vercel.app/ in Google Search Console.
+1. Verify the URL-prefix property https://anshdeepofficial1.tech/ in Google Search Console.
 2. Submit sitemap.xml and inspect /coding, /about, /work and /editing.
 3. Import the verified property in Bing Webmaster Tools.
 4. Test /about with Google's Rich Results Test.
