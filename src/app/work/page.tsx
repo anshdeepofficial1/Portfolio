@@ -34,7 +34,7 @@ export default function WorkPage() {
             {/* case 00 is the site itself; it sits above the filters because it is every category at once */}
             <Filtered k="web"><article className="wkf grid">
               <Link className="wkf-s" href="/work/portfolio" data-cursor="view" aria-label="This site">
-                <BrowserShot img="/img/actual/portfolio.jpg" url="anshdeepofficial1.vercel.app" alt="The home page of this site" sizes="(max-width: 900px) 100vw, 66vw" drive="rise" />
+                <BrowserShot img="/img/actual/portfolio.jpg" url="anshdeepofficial1.tech" alt="The home page of this site" sizes="(max-width: 900px) 100vw, 66vw" drive="rise" />
               </Link>
               <div className="wkf-t">
                 <p className="wkf-n mono"><span>Portfolio</span><span>Case study · included in total</span></p>
