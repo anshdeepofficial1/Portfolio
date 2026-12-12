@@ -16,8 +16,11 @@ const sitemap=await get('/sitemap.xml');
 const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 const projects=urls.filter(u=>u.startsWith(canonical+'/projects/'));
 assert(projects.length>=17,'Expected at least 17 project pages in sitemap');
-for(const path of ['/about','/coding','/editing','/work'])assert(urls.includes(canonical+path),path+' missing in sitemap');
+for(const path of ['/about','/','/editing','/work'])assert(urls.includes(canonical+path),path+' missing in sitemap');
 function data(html){return [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));}
+const home=await get('/');
+assert(home.includes('rel="canonical" href="'+canonical+'/"')||home.includes('href="'+canonical+'/" rel="canonical"'),'Homepage canonical missing');
+assert(data(home).some(x=>x['@graph']?.some(y=>y['@type']==='WebSite' && y.name==='Anshdeep Singh')),'Homepage WebSite identity missing');
 const about=await get('/about');
 const profile=data(about).find(x=>x['@type']==='ProfilePage');
 assert.equal(profile?.mainEntity?.name,'Anshdeep Singh');
