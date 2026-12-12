@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 const base=(process.env.TEST_URL||'http://127.0.0.1:3000').replace(/\/$/,'');
-const canonical='https://anshdeepofficial1.vercel.app';
+const canonical='https://anshdeepofficial1.tech';
 const ua='OAI-SearchBot';
 async function get(path){
   const response=await fetch(base+path,{headers:{'User-Agent':ua},signal:AbortSignal.timeout(15000)});
