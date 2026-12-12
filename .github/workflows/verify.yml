@@ -48,7 +48,7 @@ jobs:
           node-version: '22'
       - name: Verify public production crawler access
         env:
-          TEST_URL: https://anshdeepofficial1.vercel.app
+          TEST_URL: https://anshdeepofficial1.tech
         run: |
           for attempt in 1 2 3 4 5; do
             if node scripts/verify-search.mjs; then exit 0; fi
