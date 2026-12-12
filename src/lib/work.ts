@@ -425,7 +425,7 @@ const remaining:Work[]=[
       "WebGL2"
     ],
     "href": "/work/portfolio",
-    "go": "anshdeepofficial1.vercel.app",
+    "go": "anshdeepofficial1.tech",
     "ext": false,
     "img": "/img/actual/portfolio.jpg",
     "github": "https://github.com/anshdeepofficial1/Portfolio",
