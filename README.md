@@ -4,8 +4,8 @@
   <p><strong>DEVELOPER &nbsp; / &nbsp; VIDEO EDITOR &nbsp; / &nbsp; DIGITAL CREATOR</strong></p>
   <p>Two disciplines. One identity. Built with purpose.</p>
 
-  <a href="https://anshdeepofficial1.vercel.app/coding"><img src="https://img.shields.io/badge/CODING-Explore_Portfolio-0753FF?style=for-the-badge&logo=vercel&logoColor=white" alt="Coding portfolio"/></a>
-  <a href="https://anshdeepofficial1.vercel.app/editing"><img src="https://img.shields.io/badge/EDITING-Explore_Portfolio-061024?style=for-the-badge&logo=adobepremierepro&logoColor=white" alt="Editing portfolio"/></a>
+  <a href="https://anshdeepofficial1.tech/coding"><img src="https://img.shields.io/badge/CODING-Explore_Portfolio-0753FF?style=for-the-badge&logo=vercel&logoColor=white" alt="Coding portfolio"/></a>
+  <a href="https://anshdeepofficial1.tech/editing"><img src="https://img.shields.io/badge/EDITING-Explore_Portfolio-061024?style=for-the-badge&logo=adobepremierepro&logoColor=white" alt="Editing portfolio"/></a>
 
   <a href="https://github.com/anshdeepofficial1"><img src="https://img.shields.io/badge/GitHub-anshdeepofficial1-10182b?style=flat-square&logo=github" alt="GitHub"/></a>
   <a href="https://www.linkedin.com/in/anshdeepofficial1/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0753FF?style=flat-square" alt="LinkedIn"/></a>
@@ -19,7 +19,7 @@
 I build applications, websites and software tools, and create visual stories through video editing and graphic design. My portfolio brings together a shared black-and-blue AS identity, two distinct experiences, and a collection of my work.
 
 <table>
-<tr><td width="50%" align="center"><a href="https://anshdeepofficial1.vercel.app/coding"><img src="public/img/actual/portfolio.jpg" alt="Coding portfolio" width="100%"/></a><strong>01 — Coding</strong><br/>Apps, web development, systems and software.</td><td width="50%" align="center"><a href="https://anshdeepofficial1.vercel.app/editing"><img src="public/img/actual/editing-portfolio.jpg" alt="Editing portfolio" width="100%"/></a><strong>02 — Editing</strong><br/>Video editing, motion and graphic design.</td></tr>
+<tr><td width="50%" align="center"><a href="https://anshdeepofficial1.tech/coding"><img src="public/img/actual/portfolio.jpg" alt="Coding portfolio" width="100%"/></a><strong>01 — Coding</strong><br/>Apps, web development, systems and software.</td><td width="50%" align="center"><a href="https://anshdeepofficial1.tech/editing"><img src="public/img/actual/editing-portfolio.jpg" alt="Editing portfolio" width="100%"/></a><strong>02 — Editing</strong><br/>Video editing, motion and graphic design.</td></tr>
 </table>
 
 ## Featured projects
@@ -32,7 +32,7 @@ I build applications, websites and software tools, and create visual stories thr
 | **CopyCloud** | Cross-device file and text transfer | [Website](https://copycloud.me/) |
 | **SocialBoost** | Creator analytics and social tools | [Website](https://socialboostweb.vercel.app/) |
 
-[Explore all 17 public repositories →](https://anshdeepofficial1.vercel.app/work)
+[Explore all 17 public repositories →](https://anshdeepofficial1.tech/work)
 
 ## All repositories
 
@@ -64,13 +64,13 @@ I build applications, websites and software tools, and create visual stories thr
 
 | Profile | Online preview | Original PDF |
 | :--- | :--- | :--- |
-| Coding | [View resume](https://anshdeepofficial1.vercel.app/resume/coding) | [Download PDF](public/resumes/resume_coding.pdf) |
-| Editing | [View resume](https://anshdeepofficial1.vercel.app/editing/resume) | [Download PDF](public/resumes/resume_editing.pdf) |
+| Coding | [View resume](https://anshdeepofficial1.tech/resume/coding) | [Download PDF](public/resumes/resume_coding.pdf) |
+| Editing | [View resume](https://anshdeepofficial1.tech/editing/resume) | [Download PDF](public/resumes/resume_editing.pdf) |
 
 ## Explore my portfolio
 
 <p align="center">
-  <a href="https://anshdeepofficial1.vercel.app/coding"><strong>Explore Coding</strong></a> &nbsp;·&nbsp; <a href="https://anshdeepofficial1.vercel.app/editing"><strong>Explore Editing</strong></a> &nbsp;·&nbsp; <a href="https://anshdeepofficial1.vercel.app/work"><strong>All Projects</strong></a>
+  <a href="https://anshdeepofficial1.tech/coding"><strong>Explore Coding</strong></a> &nbsp;·&nbsp; <a href="https://anshdeepofficial1.tech/editing"><strong>Explore Editing</strong></a> &nbsp;·&nbsp; <a href="https://anshdeepofficial1.tech/work"><strong>All Projects</strong></a>
 </p>
 
 ## Contact
@@ -78,7 +78,7 @@ I build applications, websites and software tools, and create visual stories thr
 **Email:** [anshdeepofficial1@gmail.com](mailto:anshdeepofficial1@gmail.com)  
 **Location:** Punjab, India
 
-[Contact page](https://anshdeepofficial1.vercel.app/contact) · [GitHub](https://github.com/anshdeepofficial1) · [LinkedIn](https://www.linkedin.com/in/anshdeepofficial1/) · [Instagram](https://www.instagram.com/anshdeepofficial1/)
+[Contact page](https://anshdeepofficial1.tech/contact) · [GitHub](https://github.com/anshdeepofficial1) · [LinkedIn](https://www.linkedin.com/in/anshdeepofficial1/) · [Instagram](https://www.instagram.com/anshdeepofficial1/)
 
 ---
 
