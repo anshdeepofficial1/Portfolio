@@ -1,4 +1,4 @@
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://anshdeepofficial1.vercel.app';
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://anshdeepofficial1.tech';
 export const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'anshdeepofficial1@gmail.com';
 export const AVAILABILITY = 'Open to projects and collaboration';
 
