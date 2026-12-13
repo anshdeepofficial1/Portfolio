@@ -13,6 +13,8 @@ const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  applicationName: 'Anshdeep Singh',
+  icons: { icon: [{ url: '/favicon.png', type: 'image/png' }], apple: [{ url: '/favicon.png', type: 'image/png' }] },
   verification: { google: 'zUIv4rZus97oBoL6cnrCNeKngCIuHRzdncwD9e0eDRw' },
   title: { default: 'Anshdeep Singh — Software Developer & Video Editor', template: '%s · Anshdeep Singh' },
   description: 'Anshdeep Singh is a software developer and video editor studying Data Science at Chandigarh University. Explore his apps, websites and creative work.',

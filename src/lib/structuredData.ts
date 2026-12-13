@@ -9,8 +9,7 @@ export const PERSON = {
   sameAs: [...SOCIAL.map(s => s.href), EDIT_LINKEDIN],
   knowsAbout: ['Software development', 'Data science', 'Interface design', 'Video editing', 'Web development'],
 };
-export const JSON_LD = JSON.stringify({'@context':'https://schema.org','@graph':[
-  PERSON, {'@type':'WebSite','@id': SITE_URL + '/#website', name: PERSON_NAME, alternateName: ['AnshdeepOfficial1', 'Anshdeep Singh Portfolio'], url: SITE_URL + '/', publisher: {'@id': PERSON_ID}, inLanguage:'en'}
-]});
+export const JSON_LD = JSON.stringify({'@context':'https://schema.org',...PERSON});
+export const WEBSITE_JSON_LD = JSON.stringify({'@context':'https://schema.org','@type':'WebSite','@id':SITE_URL+'/#website',name:PERSON_NAME,alternateName:'anshdeepofficial1',url:SITE_URL+'/',publisher:{'@id':PERSON_ID},inLanguage:'en'});
 export const PROFILE_JSON_LD = JSON.stringify({'@context':'https://schema.org','@type':'ProfilePage','@id':SITE_URL+'/about#profile',url:SITE_URL+'/about',name:'About Anshdeep Singh',mainEntity:PERSON});
 export const safeJsonLd = (value: string) => value.replace(/</g, '\\u003c');
