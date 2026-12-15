@@ -5,6 +5,7 @@ import { PageHead, SecHead } from '@/components/PageParts';
 import { Chips, FilterScope, Filtered } from '@/components/pages/Filter';
 import { ContactFooter } from '@/components/ContactFooter';
 import { BrowserShot } from '@/components/BrowserShot';
+import { ProductVisual } from '@/components/ProductVisual';
 import { MockDrive } from '@/components/MockDrive';
 import { Arrow } from '@/components/Icons';
 
@@ -78,7 +79,7 @@ export default function WorkPage() {
               {MORE.filter(w=>w.k!=='portfolio').map((w, i) => (
                 <Filtered k={w.fil} key={w.k}>
                   <article className="wkm-c">
-                    <Link href={`/projects/${w.k}`} aria-label={`Explore ${w.name} product details`} className="product-card-preview">{w.previewUnavailable ? <div className="bw" style={{display:"grid",placeItems:"center",minHeight:180,padding:24,textAlign:"center"}}><p className="mono">Repository source available · no screenshot published</p></div> : <BrowserShot img={w.img} url={urlFor(w)} alt={`${w.name} ${w.previewLabel}`} sizes="(max-width: 900px) 100vw, 50vw" drive="rise" />}
+                    <Link href={`/projects/${w.k}`} aria-label={`Explore ${w.name} product details`} className="product-card-preview">{['zmb','snapstream','fueltracker','deepfake'].includes(w.k) ? <ProductVisual type={w.k} name={w.name}/> : w.previewUnavailable ? <div className="product-missing"><p>Public project preview not available</p></div> : <BrowserShot img={w.img} url={urlFor(w)} alt={`${w.name} ${w.previewLabel}`} sizes="(max-width: 900px) 100vw, 50vw" drive="rise" />}
                     </Link>
                     <div className="wkm-r"><h3><Link href={`/projects/${w.k}`}>{w.name}</Link></h3><span className="mono mute">{String(i + CLIENT.length + 2).padStart(2,'0')} / {total}</span></div>
                     <p className="mono">{w.cat} · {w.previewLabel}</p>
