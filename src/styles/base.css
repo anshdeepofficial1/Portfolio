@@ -304,3 +304,20 @@ a:hover .bw-view img,button:hover .bw-view img{scale:1.03}
 /* Hide the viewport scrollbar without disabling native scrolling or Lenis. */
 html,body{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* Substantial hover affordance: colored underline and background sweep, not repeated word roll. */
+.nav-links .nl{position:relative;isolation:isolate;display:inline-flex;align-items:center;padding:8px 11px;margin:-8px -11px;border-radius:7px;transition:color .22s ease,background-color .22s ease}
+.nav-links .nl::before{content:'';position:absolute;inset:2px 3px;border:1px solid transparent;border-radius:6px;pointer-events:none;transition:border-color .22s ease,background-color .22s ease}
+.nav-links .nl::after{content:'';position:absolute;bottom:0;left:12px;right:12px;height:2px;background:#4e91ff;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav-links .nl:hover,.nav-links .nl:focus-visible{color:#80adff}
+.nav-links .nl:hover::before,.nav-links .nl:focus-visible::before{border-color:#6298ff80;background-color:#3983ff18}
+.nav-links .nl:hover::after,.nav-links .nl:focus-visible::after{transform:scaleX(1)}
+.nav-links .nl .roll>span,.nav-links .nl .roll::after{transition:none!important;transform:none!important}
+.nav-links .nl .roll::after{display:none!important}
+.nav-links .nl:focus-visible{outline:2px solid #88b0ff;outline-offset:4px}
+.brand .as-mark{filter:none}
+.bw-montage-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1%;padding:1%;background:#090e19}
+.bw-montage-cell{position:relative;overflow:hidden;border-radius:5px;background:#141d32}
+.bw-montage-cell img{object-fit:cover;object-position:center top;max-width:100%}
+.bw-live-frame{position:absolute;inset:0;border:0;width:100%;height:100%;pointer-events:none;background:transparent;opacity:.95}
+@media(prefers-reduced-motion:reduce){.bw-live-frame{display:none}.nav-links .nl,.nav-links .nl::before,.nav-links .nl::after{transition:none}}
