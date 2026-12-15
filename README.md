@@ -27,8 +27,8 @@ I build applications, websites and software tools, and create visual stories thr
 | Project | Focus | Explore |
 | :--- | :--- | :--- |
 | **AniDash** | Anime discovery and web experience | [Website](https://anidashgo.vercel.app/) |
-| **VYBE** | Android music player | [Download](https://vybetune.vercel.app/download.html) |
-| **ZYLO** | Android media application | [Website](https://zyloweb.vercel.app/home) |
+| **VYBE** | Android music player | [Website](https://vybetune.vercel.app/) |
+| **ZYLO** | Android media application | [Website](https://zyloweb.vercel.app/) |
 | **CopyCloud** | Cross-device file and text transfer | [Website](https://copycloud.me/) |
 | **SocialBoost** | Creator analytics and social tools | [Website](https://socialboostweb.vercel.app/) |
 
