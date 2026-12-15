@@ -24,8 +24,21 @@ assert(projects.includes(canonical+'/ZYLO'),'Missing ZYLO Android route');
 assert(!urls.some(u=>/copycloud-app|nova|pitchcraft|socialboost-app|profile/i.test(u)),'Unpublished or duplicate project leaked into sitemap');
 for(const path of ['/about','/','/editing','/work'])assert(urls.includes(canonical+path),path+' missing in sitemap');
 function data(html){return [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));}
-function hasCanonical(html, url){return [...html.matchAll(/<link\b[^>]*>/gi)].some(x=>/\brel=["']canonical["']/i.test(x[0]) && x[0].includes('href="'+url+'"'));}
+function hasCanonical(html, target){
+  const expected=new URL(target);
+  const tags=[...html.matchAll(/<link\b[^>]*>/gi)].map(m=>m[0]);
+  return tags.some(tag=>{
+    const rel=tag.match(/\brel=["']([^"']+)["']/i)?.[1]||'';
+    const href=tag.match(/\bhref=["']([^"']+)["']/i)?.[1];
+    if(!rel.split(/\s+/).includes('canonical')||!href)return false;
+    try{
+      const found=new URL(href.replaceAll('&amp;','&'),canonical);
+      return found.origin===expected.origin&&found.pathname.replace(/\/+$/,'')===expected.pathname.replace(/\/+$/,'');
+    }catch{return false;}
+  });
+}
 const home=await get('/');
+if(!hasCanonical(home,canonical+'/')) console.error('Canonical diagnostic: ',home.match(/<link[^>]+>/g)?.filter(x=>/canonical|href=/i.test(x)).slice(0,20));
 assert(hasCanonical(home,canonical+'/'),'Homepage canonical missing');
 assert(data(home).some(x=>(x['@type']==='WebSite' && x.name==='Anshdeep Singh') || x['@graph']?.some(y=>y['@type']==='WebSite' && y.name==='Anshdeep Singh')),'Homepage WebSite identity missing');
 const about=await get('/about');
