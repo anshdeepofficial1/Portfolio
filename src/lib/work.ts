@@ -40,8 +40,8 @@ const selected:Work[]=[
       "Jetpack Compose",
       "Android"
     ],
-    "href": "https://vybetune.vercel.app/download.html",
-    "go": "vybetune.vercel.app/download.html",
+    "href": "https://vybetune.vercel.app/",
+    "go": "vybetune.vercel.app",
     "ext": true,
     "img": "/img/actual/vybe-app-home.png",
     "github": "https://github.com/anshdeepofficial1/VYBE",
@@ -66,8 +66,8 @@ const selected:Work[]=[
       "Jetpack Compose",
       "JavaScript"
     ],
-    "href": "https://zyloweb.vercel.app/home",
-    "go": "zyloweb.vercel.app/home",
+    "href": "https://zyloweb.vercel.app/",
+    "go": "zyloweb.vercel.app",
     "ext": true,
     "img": "/img/actual/zylo-home.jpg",
     "github": "https://github.com/anshdeepofficial1/ZYLO",
