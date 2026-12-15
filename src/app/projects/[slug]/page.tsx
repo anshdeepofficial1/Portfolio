@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ALL_WORK } from '@/lib/work';
+import { productPath } from '@/lib/productPaths';
 import { SITE_URL } from '@/lib/site';
 import { PERSON_ID, PERSON_NAME, safeJsonLd } from '@/lib/structuredData';
 import { PageHead, SecHead } from '@/components/PageParts';
@@ -50,7 +51,7 @@ const screenshots:Record<string,Shot[]> = {
 export async function generateMetadata({params}:Props):Promise<Metadata> {
   const w=getProject((await params).slug);
   if(!w) return {};
-  const path='/projects/'+w.k;
+  const path=productPath(w.k);
   const title=w.name+' — Project by '+PERSON_NAME;
   const description = w.desc.length <= 155 ? w.desc : w.short.length <= 155 ? w.short : w.desc.slice(0,155).replace(/\s+\S*$/, '') + '…';
   return { title:{absolute:title},description,alternates:{canonical:path},
@@ -61,7 +62,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
 export default async function ProjectPage({params}:Props) {
   const w=getProject((await params).slug);
   if(!w) notFound();
-  const url=SITE_URL+'/projects/'+w.k;
+  const url=SITE_URL+productPath(w.k);
   const concept=['zmb','snapstream','fueltracker','deepfake'].includes(w.k);
   const embedded=['anidash-go','zylo-web'].includes(w.k);
   const shots=concept ? [] : screenshots[w.k] ?? (w.img&&!w.previewUnavailable?[{src:w.img,label:w.name+' project screenshot'}]:[]);
@@ -111,7 +112,7 @@ export default async function ProjectPage({params}:Props) {
     </div></section>
     {related.length>0&&<section className="wk"><div className="wrap">
       <SecHead n="04" label="Explore more"/>
-      <div className="product-related">{related.map(p=><Link key={p.k} href={'/projects/'+p.k} className="product-related-item">
+      <div className="product-related">{related.map(p=><Link key={p.k} href={productPath(p.k)} className="product-related-item">
         <span>{p.name}</span><span className="mono">{p.cat} ↗</span>
       </Link>)}</div>
     </div></section>}
