@@ -33,7 +33,7 @@ const screenshots:Record<string,Shot[]> = {
     {src:'/img/actual/anidash-mobile-library.jpg',label:'Mobile library'}
   ],
   'anidash-go': [{src:'/img/actual/anidash.jpg',label:'AniDash Go website'}],
-  'zylo-web': [{src:'/img/actual/zylo.jpg',label:'ZYLO website'}],
+  'zylo-web': [{src:'/img/actual/zylo-web-cover.svg',label:'ZYLO website branding (not a screenshot)'}],
   vybe:[
     {src:'/img/actual/vybe-app-home.png',label:'Music discovery'},
     {src:'/img/actual/vybe-app-player.png',label:'Now playing'},
