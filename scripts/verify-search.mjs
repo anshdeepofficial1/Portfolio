@@ -14,8 +14,14 @@ assert.match(robots,/User-Agent:\s*OAI-SearchBot\s*\nAllow:\s*\//i);
 assert(robots.includes(canonical+'/sitemap.xml'));
 const sitemap=await get('/sitemap.xml');
 const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-const projects=urls.filter(u=>u.startsWith(canonical+'/projects/'));
-assert(projects.length>=17,'Expected at least 17 project pages in sitemap');
+const nonProducts=new Set(['/','/work','/about','/contact','/resume/coding','/editing/resume','/editing','/work/portfolio']);
+const projects=urls.filter(u=>u.startsWith(canonical+'/')&&!nonProducts.has(new URL(u).pathname));
+assert.equal(projects.length,13,'Expected exactly 13 curated public products in sitemap');
+assert(projects.includes(canonical+'/AniDash'),'Missing short /AniDash route');
+assert(projects.includes(canonical+'/AniDash-Go'),'Missing AniDash Go route');
+assert(projects.includes(canonical+'/ZYLO-Web'),'Missing ZYLO Web route');
+assert(projects.includes(canonical+'/ZYLO'),'Missing ZYLO Android route');
+assert(!urls.some(u=>/copycloud-app|nova|pitchcraft|socialboost-app|profile/i.test(u)),'Unpublished or duplicate project leaked into sitemap');
 for(const path of ['/about','/','/editing','/work'])assert(urls.includes(canonical+path),path+' missing in sitemap');
 function data(html){return [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));}
 function hasCanonical(html, url){return [...html.matchAll(/<link\b[^>]*>/gi)].some(x=>/\brel=["']canonical["']/i.test(x[0]) && x[0].includes('href="'+url+'"'));}
@@ -40,4 +46,4 @@ for(const url of projects){
   assert(hasCanonical(html,url),path+' missing canonical URL');
   assert(data(html).some(x=>x['@id']===url+'#project'),path+' missing structured project data');
 }
-console.log('Search discoverability verified: '+projects.length+' linked project pages, Person/ProfilePage schema, canonical links, sitemap and OAI-SearchBot accessibility at '+base);
+console.log('Search discoverability verified: '+projects.length+' curated product pages with short URLs, schema, canonical links, sitemap and bot access at '+base);
