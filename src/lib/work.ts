@@ -17,10 +17,10 @@ const selected:Work[]=[
     "href": "https://anidashgo.vercel.app/",
     "go": "anidashgo.vercel.app",
     "ext": true,
-    "img": "/img/actual/anidash.jpg",
+    "img": "/img/actual/anidash-app-home.jpg",
     "github": "https://github.com/anshdeepofficial1/AniDash",
     "sourceImg": "",
-    "previewLabel": "Live web app screenshot",
+    "previewLabel": "Actual AniDash app home screen",
     "features": [
       "Discovery and personal library",
       "Continue Watching",
@@ -43,10 +43,10 @@ const selected:Work[]=[
     "href": "https://vybetune.vercel.app/download.html",
     "go": "vybetune.vercel.app/download.html",
     "ext": true,
-    "img": "/img/actual/vybe.jpg",
+    "img": "/img/actual/vybe-app-home.png",
     "github": "https://github.com/anshdeepofficial1/VYBE",
     "sourceImg": "",
-    "previewLabel": "Download website screenshot",
+    "previewLabel": "Actual VYBE music app home screen",
     "features": [
       "Online and local music discovery",
       "Song, album and artist search",
@@ -69,10 +69,10 @@ const selected:Work[]=[
     "href": "https://zyloweb.vercel.app/home",
     "go": "zyloweb.vercel.app/home",
     "ext": true,
-    "img": "/img/actual/zylo.jpg",
+    "img": "/img/actual/zylo-home.jpg",
     "github": "https://github.com/anshdeepofficial1/ZYLO",
     "sourceImg": "",
-    "previewLabel": "Website screenshot",
+    "previewLabel": "Actual ZYLO home screen",
     "features": [
       "Media catalog and profiles",
       "Audio and subtitle controls",
@@ -296,9 +296,9 @@ const remaining:Work[]=[
     "href": "https://github.com/anshdeepofficial1/SnapStream",
     "go": "github.com",
     "ext": true,
-    "img": "/img/actual/snapstream.jpg",
+    "img": "/img/actual/snapstream-extension.png",
     "github": "https://github.com/anshdeepofficial1/SnapStream",
-    "previewLabel": "Repository preview",
+    "previewLabel": "Actual extension screenshot",
     "sourceImg": "",
     "features": [
       "DOM and CSS image discovery",
@@ -466,7 +466,7 @@ const remaining:Work[]=[
 ];
 import previewManifest from './preview-manifest.json';
 const captures=previewManifest as Record<string,{label:string;source:string;unavailable?:boolean}>;
-const withCapture=(w:Work):Work=>({...w,previewLabel:captures[w.k]?.label || w.previewLabel,previewUnavailable:captures[w.k]?.unavailable ?? (w.previewUnavailable ?? false)});
+const withCapture=(w:Work):Work=>({...w,previewLabel:w.previewLabel || captures[w.k]?.label,previewUnavailable:captures[w.k]?.unavailable ?? (w.previewUnavailable ?? false)});
 export const CLIENT=selected.map(withCapture);
 export const MORE=remaining.map(withCapture);
 export const WORK=CLIENT;
