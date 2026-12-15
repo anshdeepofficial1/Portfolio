@@ -1,5 +1,4 @@
 export type Work={k:string;name:string;cat:string;fil:string;desc:string;short:string;tags:string[];href:string;go:string;ext:boolean;img:string;fig?:string;video?:string;github?:string;previewLabel?:string;sourceImg?:string;previewUnavailable?:boolean;features?:string[]};
-export const FILTERS=[{"key":"all","label":"All"},{"key":"app","label":"Apps"},{"key":"web","label":"Web"},{"key":"systems","label":"Systems"},{"key":"creative","label":"Creative"}] as const;
 const selected:Work[]=[
   {
     "k": "anidash",
@@ -467,8 +466,39 @@ const remaining:Work[]=[
 import previewManifest from './preview-manifest.json';
 const captures=previewManifest as Record<string,{label:string;source:string;unavailable?:boolean}>;
 const withCapture=(w:Work):Work=>({...w,previewLabel:w.previewLabel || captures[w.k]?.label,previewUnavailable:captures[w.k]?.unavailable ?? (w.previewUnavailable ?? false)});
-export const CLIENT=selected.map(withCapture);
-export const MORE=remaining.map(withCapture);
+// Deliberately publish completed/showcase-worthy products only. Hidden development
+// repositories are NOT deleted, they are simply absent from public portfolio routes.
+const byKey=(key:string)=>[...selected,...remaining].find(w=>w.k===key)!;
+const go:Work={...byKey('anidash'),
+  k:'anidash-go',name:'AniDash Go',cat:'Anime streaming web experience',fil:'web',
+  desc:'Responsive anime discovery and watching web experience with an AniList-connected library, searchable episodes, and a tailored interface for desktop, tablet and mobile.',
+  short:'The anime web experience for desktop, tablet and mobile.',
+  img:'/img/actual/anidash.jpg',href:'https://anidashgo.vercel.app/',go:'anidashgo.vercel.app',
+  github:'https://github.com/anshdeepofficial1/AniDash-Website',
+  previewLabel:'Live web preview',features:['Desktop and mobile anime discovery','Episode navigation and watch experience','Paired account and personal library','Responsive progressive web app']
+};
+const android:Work={...byKey('anidash'),name:'AniDash Android',href:'https://github.com/anshdeepofficial1/AniDash',
+  go:'github.com/anshdeepofficial1/AniDash',img:'/img/actual/anidash-app-home.jpg',
+  previewLabel:'Android app gallery',features:['Native Android anime browsing','Continue Watching and downloads','Anime and manga library','Optional AniList integration']
+};
+const zyloWeb:Work={...byKey('zylo'),k:'zylo-web',name:'ZYLO Website',
+  cat:'Movie and series web companion',fil:'web',img:'/img/actual/zylo.jpg',
+  href:'https://zyloweb.vercel.app/',go:'zyloweb.vercel.app',
+  desc:'The web companion to ZYLO, for discovering movies and series through a cinematic responsive interface.',
+  short:'Cinematic web companion for browsing movies and series.',
+  previewLabel:'Live website preview',features:['Movie and TV discovery','Responsive catalog','Title detail screens','Web companion to the Android app']
+};
+const zyloAndroid:Work={...byKey('zylo'),name:'ZYLO Android',
+  href:'https://github.com/anshdeepofficial1/ZYLO',go:'github.com/anshdeepofficial1/ZYLO',
+  img:'/img/actual/zylo-home.jpg',previewLabel:'Real Android app screens',
+  desc:'Android entertainment hub with discovery, library, playback options, audio and subtitle selection, and a native Compose interface.',
+  short:'Native Android movie and series companion.'
+};
+const featured:Work[]=[go,android,zyloWeb,zyloAndroid,byKey('copycloud'),byKey('socialboost'),byKey('vybe')];
+const small:Work[]=remaining.filter(w=>['zmb','darkanimewalls','tubeiq','snapstream','fueltracker','deepfake'].includes(w.k));
+export const CLIENT=featured.map(withCapture);
+export const MORE=small.map(withCapture);
 export const WORK=CLIENT;
 export const ALL_WORK=[...CLIENT,...MORE];
+export const FILTERS=[{key:'all',label:'All'},{key:'app',label:'Apps'},{key:'web',label:'Web'},{key:'systems',label:'Systems'},{key:'creative',label:'Creative'}] as const;
 export const countFor=(key:string)=>key==='all'?ALL_WORK.length:ALL_WORK.filter(w=>w.fil===key).length;
