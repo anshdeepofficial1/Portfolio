@@ -80,7 +80,11 @@ export function Hero({editing=false}:{editing?:boolean}={}) {
     // WebKit reports a capped core count on iOS, so every iPhone read as a 4-core phone and only ever got the stills.
     // iPhones and iPads skip the up-front rule and are judged by their frames like desktops.
     const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    const lowEnd = !force && touch && !ios && ((navigator.hardwareConcurrency || 8) <= 4 || mem <= 3);
+    // A 4K/HiDPI desktop can exhaust the GPU on this ray-marched tunnel.
+    // Prefer the original artwork at high resolutions rather than crash the tab.
+    const physicalPixels=window.innerWidth*window.innerHeight*Math.pow(Math.min(window.devicePixelRatio||1,2),2);
+    const highResolution=!force && physicalPixels>6200000;
+    const lowEnd = !force && ((touch && !ios && ((navigator.hardwareConcurrency || 8) <= 4 || mem <= 3)) || highResolution);
     // why the tunnel fell back, for the ?perf=1 meter
     const why = (r: string) => { cv.dataset.why = r; };
     const m = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -107,7 +111,7 @@ export function Hero({editing=false}:{editing?:boolean}={}) {
     };
 
     if (reduce || lowEnd) {
-      why(reduce ? 'reduced motion is on' : 'low-end phone');
+      why(reduce ? 'reduced motion is on' : highResolution ? '4K GPU-safe static mode' : 'low-end device');
       setFail(true);
       return onFrame(measure, progress);
     }
@@ -164,8 +168,11 @@ export function Hero({editing=false}:{editing?:boolean}={}) {
     let dead = false;
     const size = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.75) * q;
-      const w = Math.max(2, Math.round(cv.clientWidth * dpr));
-      const h = Math.max(2, Math.round(cv.clientHeight * dpr));
+      const naturalW=Math.max(2,cv.clientWidth*dpr);
+      const naturalH=Math.max(2,cv.clientHeight*dpr);
+      const cap=Math.min(1,Math.sqrt(1600000/(naturalW*naturalH)));
+      const w=Math.max(2,Math.round(naturalW*cap));
+      const h=Math.max(2,Math.round(naturalH*cap));
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
       cv.dataset.q = q.toFixed(2);
     };
