@@ -573,3 +573,22 @@ a:hover .cv svg{transform:scale(1.04) rotate(-1deg)}
 .product-shot figcaption{padding:16px 20px;display:flex;gap:18px;align-items:center;font-size:clamp(15px,1.4vw,20px);color:#eef2fc}
 .product-shot figcaption .mono{color:#8ca6d7}
 @media(max-width:720px){.product-gallery{grid-template-columns:1fr}.product-gallery-section{padding:52px 0}}
+
+.pv{--pv-accent:#619cff;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;width:100%;min-height:300px;aspect-ratio:16/10;padding:clamp(22px,3.5vw,48px);color:#eef5ff;background:radial-gradient(circle at 80% 25%,color-mix(in srgb,var(--pv-accent) 30%,transparent),transparent 44%),linear-gradient(135deg,#0c1424,#070b15)}
+.pv::after{content:'';position:absolute;z-index:-1;width:85%;aspect-ratio:1;right:-27%;top:-60%;border:1px solid color-mix(in srgb,var(--pv-accent) 45%,transparent);border-radius:50%;box-shadow:0 0 0 60px #fff1,0 0 0 145px #fff1}
+.pv-top,.pv-end{display:flex;align-items:center;gap:16px;font:600 clamp(11px,1.2vw,15px)/1.3 var(--sans);letter-spacing:.12em;z-index:1}
+.pv-brand{font-size:30px;color:var(--pv-accent)}
+.pv-burst{position:absolute;right:12%;top:26%;font-size:clamp(90px,14vw,200px);line-height:1;color:var(--pv-accent);opacity:.23;transform:rotate(-16deg)}
+.pv-copy{display:flex;flex-direction:column;gap:10px;z-index:1;max-width:75%}
+.pv-copy strong{font-size:clamp(28px,4vw,58px);line-height:1;letter-spacing:-.04em}
+.pv-copy b{font-weight:400;font-size:clamp(15px,1.7vw,23px);line-height:1.3}
+.pv-copy small{color:#a8bddf;font-size:clamp(12px,1.2vw,15px)}
+.pv-end{justify-content:space-between;border-top:1px solid #ffffff40;padding-top:12px}
+.pv-end span{font-size:24px;color:var(--pv-accent)}
+.product-missing{display:grid;place-items:center;min-height:250px;padding:28px;background:#0b1424;color:#cbd8ee;text-align:center}
+.product-live-window{min-width:0}
+.product-live-window .bw{width:100%;display:block}
+.product-live-window .bw-win{position:relative;inset:auto;transform:none;margin:0 auto;width:100%}
+.product-live-window .bw-view{aspect-ratio:16/10}
+.product-live-window .bw:before{display:none}
+@media(max-width:650px){.pv{min-height:230px}.pv-copy{max-width:90%}.pv-burst{right:6%;top:24%}}
