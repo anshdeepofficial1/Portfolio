@@ -77,7 +77,7 @@ export default function WorkPage() {
               {MORE.filter(w=>w.k!=='portfolio').map((w, i) => (
                 <Filtered k={w.fil} key={w.k}>
                   <article className="wkm-c">
-                    <Link href={`/projects/${w.k}`} aria-label={`Explore ${w.name} product details`} className="product-card-preview">{w.previewUnavailable ? <div className="bw" style={{display:"grid",placeItems:"center",minHeight:180,padding:24,textAlign:"center"}}><p className="mono">Repository source available · no screenshot published</p></div> : <BrowserShot img={w.img} url={urlFor(w)} alt={`${w.name} ${w.previewLabel}`} sizes="(max-width: 900px) 100vw, 50vw" drive="rise" />}
+                    <Link href={`/projects/${w.k}`} aria-label={`Explore ${w.name} product details`} className="product-card-preview">{w.previewUnavailable ? <div className="bw" style={{display:"grid",placeItems:"center",minHeight:180,padding:24,textAlign:"center"}}><p className="mono">Repository source available · no screenshot published</p></div> : <Link href={`/projects/${w.k}`} aria-label={`Explore ${w.name} project` }><BrowserShot img={w.img} url={urlFor(w)} alt={`${w.name} ${w.previewLabel}`} sizes="(max-width: 900px) 100vw, 50vw" drive="rise" /></Link>}
                     </Link>
                     <div className="wkm-r"><h3><Link href={`/projects/${w.k}`}>{w.name}</Link></h3><span className="mono mute">{String(i + CLIENT.length + 2).padStart(2,'0')} / {total}</span></div>
                     <p className="mono">{w.cat} · {w.previewLabel}</p>
