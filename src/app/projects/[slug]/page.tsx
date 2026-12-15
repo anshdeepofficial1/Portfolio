@@ -8,14 +8,10 @@ import { PERSON_ID, PERSON_NAME, safeJsonLd } from '@/lib/structuredData';
 import { PageHead, SecHead } from '@/components/PageParts';
 import { ContactFooter } from '@/components/ContactFooter';
 import { Arrow } from '@/components/Icons';
+import { BrowserShot } from '@/components/BrowserShot';
+import { ProductVisual } from '@/components/ProductVisual';
 
 const projects = ALL_WORK.filter(w => w.k !== 'portfolio');
-const galleries: Record<string,{src:string;label:string}[]> = {
-  zylo: [{src:'/img/actual/zylo-home.jpg',label:'Home'},{src:'/img/actual/zylo-discover.jpg',label:'Discover'},{src:'/img/actual/zylo-library.jpg',label:'Library'},{src:'/img/actual/zylo-settings.jpg',label:'Settings'}],
-  vybe: [{src:'/img/actual/vybe-app-home.png',label:'Home'},{src:'/img/actual/vybe-app-player.png',label:'Now Playing'},{src:'/img/actual/vybe-app-library.png',label:'Library'},{src:'/img/actual/vybe-app-search.png',label:'Search'}],
-  anidash: [{src:'/img/actual/anidash-app-home.jpg',label:'Home'},{src:'/img/actual/anidash-app-details.jpg',label:'Anime Details'},{src:'/img/actual/anidash-mobile-discover.jpg',label:'Discover'},{src:'/img/actual/anidash-mobile-library.jpg',label:'Library'}],
-  copycloud: [{src:'/img/actual/copycloud-send.png',label:'Send'},{src:'/img/actual/copycloud-retrieve.png',label:'Retrieve'},{src:'/img/actual/copycloud-about.png',label:'About'}]
-};
 type Props = {params: Promise<{slug: string}>};
 const getProject = (slug: string) => projects.find(w=>w.k===slug);
 export const dynamicParams = false;
@@ -35,9 +31,8 @@ const screenshots:Record<string,Shot[]> = {
     {src:'/img/actual/anidash-mobile-discover.jpg',label:'Mobile discovery'},
     {src:'/img/actual/anidash-mobile-library.jpg',label:'Mobile library'}
   ],
-  'anidash-web':[
-    {src:'/img/actual/anidash.jpg',label:'AniDash website'}
-  ],
+  'anidash-go': [{src:'/img/actual/anidash.jpg',label:'AniDash Go website'}],
+  'zylo-web': [{src:'/img/actual/zylo.jpg',label:'ZYLO website'}],
   vybe:[
     {src:'/img/actual/vybe-app-home.png',label:'Music discovery'},
     {src:'/img/actual/vybe-app-player.png',label:'Now playing'},
@@ -67,9 +62,11 @@ export default async function ProjectPage({params}:Props) {
   const w=getProject((await params).slug);
   if(!w) notFound();
   const url=SITE_URL+'/projects/'+w.k;
-  const shots=screenshots[w.k] ?? (w.img&&!w.previewUnavailable?[{src:w.img,label:w.name+' project screenshot'}]:[]);
+  const concept=['zmb','snapstream','fueltracker','deepfake'].includes(w.k);
+  const embedded=['anidash-go','zylo-web'].includes(w.k);
+  const shots=concept ? [] : screenshots[w.k] ?? (w.img&&!w.previewUnavailable?[{src:w.img,label:w.name+' project screenshot'}]:[]);
   const schema={'@context':'https://schema.org','@type':w.fil==='creative'?'CreativeWork':'SoftwareApplication',
-    '@id':url+'#product',name:w.name,url,description:w.desc,author:{'@id':PERSON_ID},
+    '@id':url+'#project',name:w.name,url,description:w.desc,author:{'@id':PERSON_ID},
     ...(w.github?{codeRepository:w.github}:{}),...(shots.length?{image:shots.map(s=>SITE_URL+s.src)}:{}),
     ...(w.fil==='app'?{applicationCategory:'MultimediaApplication'}:{})};
   const related=projects.filter(p=>p.k!==w.k&&p.fil===w.fil).slice(0,3);
@@ -89,13 +86,13 @@ export default async function ProjectPage({params}:Props) {
             {w.github&&w.github!==w.href&&<a href={w.github} className="lnk mono" target="_blank" rel="noopener noreferrer">Source code<Arrow/></a>}
           </div>
         </div>
-        {shots.length>0?<a className="product-hero" href={shots[0].src} target="_blank" rel="noopener noreferrer" aria-label={'Open '+w.name+' screenshot'}>
+        {embedded ? <div className="product-live-window"><BrowserShot img={w.img} url={w.go} liveUrl={w.href} alt={w.name+' live website preview'} sizes="(max-width:900px) 100vw, 58vw" /></div> : concept ? <ProductVisual name={w.name} type={w.k}/> : shots.length>0?<a className="product-hero" href={shots[0].src} target="_blank" rel="noopener noreferrer" aria-label={'Open '+w.name+' screenshot'}>
           <Image src={shots[0].src} alt={shots[0].label} fill sizes="(max-width:900px) 100vw, 58vw" priority className="product-shot-image"/>
           <span className="product-photo-caption">{shots[0].label} · View full image</span>
-        </a>:<div className="product-no-shot">Screenshots not publicly available for this project. See the repository for its development progress.</div>}
+        </a>:<div className="product-no-shot">No public screenshots are available yet. See the repository for documented features and development.</div>}
       </div>
     </div></section>
-    {shots.length>0&&<section className="wk product-gallery-section"><div className="wrap">
+    {shots.length>0&&!embedded&&<section className="wk product-gallery-section"><div className="wrap">
       <SecHead n="02" label="Inside the product" right={shots.length+' verified project image'+(shots.length===1?'':'s')}/>
       <div className="product-gallery">{shots.map((shot,i)=><a href={shot.src} key={shot.src} target="_blank" rel="noopener noreferrer" className="product-gallery-card" aria-label={'Open full screenshot: '+shot.label}>
         <div className="product-gallery-image"><Image src={shot.src} alt={shot.label} fill sizes="(max-width:700px) 92vw, (max-width:1100px) 46vw, 31vw" /></div>
