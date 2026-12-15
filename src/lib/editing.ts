@@ -12,7 +12,7 @@ export const EDITING={
  {title:'Professional strengths',items:['Visual storytelling','Creative mindset','Detail-oriented work','Self-learning','Time management']}],
  software:[['Adobe Premiere Pro','Intermediate'],['Adobe Photoshop','Intermediate'],['Adobe Media Encoder','Intermediate'],['DaVinci Resolve','Beginner']],
  experience:{title:'Independent Video Editing & Design Practice',date:'2019 – Present',description:'Continuous hands-on experience through personal and freelance creative work, focused on short-form content, music-led edits, social-media visuals and design.',workflow:'Footage selection, pacing, transitions, motion graphics, typography, audio alignment, thumbnail/poster design, photo manipulation, export and encoding.'},
- education:[['2028','Bachelor of Computer Applications — Data Science (Hons. With Research)','Chandigarh University, Mohali, Punjab · CGPA: 6.5 · Coursework: UI/UX Design, Web Technologies, Front-End Development'],['2024','Senior Secondary — CBSE','Punjab · 65%'],['2022','Secondary — PSEB','Punjab · 70%']],
+ education:[['2027','Bachelor of Computer Applications — Data Science (Hons. With Research)','Chandigarh University, Mohali, Punjab · CGPA: 6.5 · Coursework: UI/UX Design, Web Technologies, Front-End Development'],['2024','Senior Secondary — CBSE','Punjab · 65%'],['2022','Secondary — PSEB','Punjab · 70%']],
  certification:'Design Thinking and Creativity for Innovation — 2024',
  interests:['Video editing','Graphic design','Visual storytelling','Short-form content','Creative AI workflows']
 } as const;
