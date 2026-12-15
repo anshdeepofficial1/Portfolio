@@ -16,7 +16,7 @@ type Props = {
 export function BrowserShot({ img, sizes, className, priority, url, alt, video, drive }: Props) {
   const a11y = alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': true };
   return (
-    <span className={`bw${className ? ` ${className}` : ''}`} data-drive={drive} {...a11y}>
+    <span className={`bw${className ? ` ${className}` : ''}${/zylo-home|vybe-app-home|snapstream-extension/.test(img) ? ' bw-phone' : ''}`} data-drive={drive} {...a11y}>
       <span className="bw-win">
         <span className="bw-bar"><i /><i /><i /><span className="bw-url">{url}</span></span>
         <span className="bw-view">
