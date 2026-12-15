@@ -21,15 +21,15 @@ jobs:
           python - <<'PY'
           from PIL import Image
           from pathlib import Path
-          source=Image.open('public/as-logo-white.png').convert('RGBA')
+          source=Image.open('public/as-logo.png').convert('RGBA')
           # Preserve the original AS mark, remove transparent margins, center it in the square icon.
           alpha=source.getchannel('A')
           bounds=alpha.getbbox()
           if not bounds: raise ValueError('Original AS logo has no visible pixels')
           logo=source.crop(bounds)
           def render(size):
-              base=Image.new('RGBA',(size,size),(5,12,29,255))
-              margin=max(2,int(size*.15))
+              base=Image.new('RGBA',(size,size),(255,255,255,255))
+              margin=max(1,int(size*.055))
               logo.thumbnail((size-2*margin,size-2*margin),Image.Resampling.LANCZOS)
               x=(size-logo.width)//2;y=(size-logo.height)//2
               base.alpha_composite(logo,(x,y))
@@ -44,7 +44,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/favicon.png public/favicon.ico public/apple-touch-icon.png
           if ! git diff --cached --quiet; then
-            git commit -m "Use authentic AS mark in site favicon and Apple icon"
+            git commit -m "Restore large, recognizable AS mark in browser tab and site icon"
             git fetch origin main
             git rebase origin/main
             git push origin HEAD:main
