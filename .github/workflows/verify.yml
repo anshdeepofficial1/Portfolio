@@ -36,6 +36,7 @@ jobs:
           node scripts/verify-portfolio.mjs
           node scripts/verify-editing-layout.mjs
           node scripts/verify-search.mjs
+          node scripts/verify-4k.mjs
   public-search:
     if: github.event_name == 'push'
     needs: verify
