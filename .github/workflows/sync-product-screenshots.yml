@@ -1,0 +1,52 @@
+name: Sync authentic project screenshots
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-product-screenshots.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Copy real screenshots from owned public project repositories
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          files = {
+              'anidash-app-home.jpg': ('AniDash','screenshots/desktop/home.jpg'),
+              'anidash-app-details.jpg': ('AniDash','screenshots/desktop/details.jpg'),
+              'anidash-mobile-discover.jpg': ('AniDash','screenshots/mobile/discover.jpg'),
+              'anidash-mobile-library.jpg': ('AniDash','screenshots/mobile/library.jpg'),
+              'vybe-app-home.png': ('VYBE','docs/screenshots/vybe-home.png'),
+              'vybe-app-player.png': ('VYBE','docs/screenshots/vybe-now-playing.png'),
+              'vybe-app-library.png': ('VYBE','docs/screenshots/vybe-library.png'),
+              'vybe-app-search.png': ('VYBE','docs/screenshots/vybe-search.png'),
+              'copycloud-send.png': ('Copy-Cloud','Screenshots/Send.png'),
+              'copycloud-retrieve.png': ('Copy-Cloud','Screenshots/Retrieve.png'),
+              'copycloud-about.png': ('Copy-Cloud','Screenshots/About.png'),
+              'snapstream-extension.png': ('SnapStream','images/Snapstream.png'),
+          }
+          destination=Path('public/img/actual')
+          destination.mkdir(parents=True, exist_ok=True)
+          for file, (repo, source) in files.items():
+              url=f'https://raw.githubusercontent.com/anshdeepofficial1/{repo}/main/{source}'
+              request=Request(url,headers={'User-Agent':'Portfolio-Screenshot-Sync'})
+              with urlopen(request,timeout=35) as response:
+                  data=response.read()
+              if len(data)<4000 or not (data.startswith(b'\xff\xd8') or data.startswith(b'\x89PNG')):
+                  raise RuntimeError(f'Invalid source image: {repo}/{source}')
+              (destination/file).write_bytes(data)
+              print(f'Imported {file} ({len(data)} bytes)')
+          PY
+      - name: Commit verified screenshot updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/img/actual/
+          git diff --cached --quiet || (git commit -m "Import real product UI screenshots from original apps" && git push)
