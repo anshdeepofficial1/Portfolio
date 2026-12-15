@@ -560,3 +560,16 @@ a:hover .cv svg{transform:scale(1.04) rotate(-1deg)}
 .bw.bw-phone .bw-view img{object-fit:contain}
 @media(max-width:900px){.product-intro{grid-template-columns:1fr}.product-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.product-related{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.product-hero{aspect-ratio:4/3}.product-gallery{grid-template-columns:1fr}.product-feature-grid,.product-related{grid-template-columns:1fr}}
+
+
+/* Full project product showcases: real images, readable captions, responsive cards. */
+.product-gallery-section{padding:clamp(64px,8vw,140px) 0}
+.product-gallery-section .lead{margin:20px 0 32px;max-width:70ch}
+.product-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.product-shot{margin:0;min-width:0;overflow:hidden;border:1px solid rgba(127,144,170,.28);background:#0e1525}
+.product-shot a{display:block;overflow:hidden;min-height:180px}
+.product-shot img{display:block;width:100%;height:auto;max-height:570px;object-fit:contain;background:#080c16;transition:transform .3s ease}
+.product-shot a:hover img{transform:scale(1.02)}
+.product-shot figcaption{padding:16px 20px;display:flex;gap:18px;align-items:center;font-size:clamp(15px,1.4vw,20px);color:#eef2fc}
+.product-shot figcaption .mono{color:#8ca6d7}
+@media(max-width:720px){.product-gallery{grid-template-columns:1fr}.product-gallery-section{padding:52px 0}}
