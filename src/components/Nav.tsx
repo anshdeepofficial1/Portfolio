@@ -40,7 +40,7 @@ export function Nav() {
     <header className="nav">
       <div className="nav-in">
         <Link className="brand" href={editing?'/editing':path==='/coding'?'#top':'/coding'} aria-label="Anshdeep Singh, home" data-cursor="link">
-          <Mark /><span className="brand-word">Anshdeep Singh</span>
+          <Mark bright /><span className="brand-word">Anshdeep Singh</span>
         </Link>
         <nav className="nav-links" aria-label="Primary">
           {links.map((n) => (
