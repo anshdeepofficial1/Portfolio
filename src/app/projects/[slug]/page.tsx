@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ALL_WORK } from '@/lib/work';
 import { SITE_URL } from '@/lib/site';
@@ -10,6 +11,12 @@ import { ContactFooter } from '@/components/ContactFooter';
 import { Arrow } from '@/components/Icons';
 
 const projects = ALL_WORK.filter(w => w.k !== 'portfolio');
+const galleries: Record<string,{src:string;label:string}[]> = {
+  zylo: [{src:'/img/actual/zylo-home.jpg',label:'Home'},{src:'/img/actual/zylo-discover.jpg',label:'Discover'},{src:'/img/actual/zylo-library.jpg',label:'Library'},{src:'/img/actual/zylo-settings.jpg',label:'Settings'}],
+  vybe: [{src:'/img/actual/vybe-app-home.png',label:'Home'},{src:'/img/actual/vybe-app-player.png',label:'Now Playing'},{src:'/img/actual/vybe-app-library.png',label:'Library'},{src:'/img/actual/vybe-app-search.png',label:'Search'}],
+  anidash: [{src:'/img/actual/anidash-app-home.jpg',label:'Home'},{src:'/img/actual/anidash-app-details.jpg',label:'Anime Details'},{src:'/img/actual/anidash-mobile-discover.jpg',label:'Discover'},{src:'/img/actual/anidash-mobile-library.jpg',label:'Library'}],
+  copycloud: [{src:'/img/actual/copycloud-send.png',label:'Send'},{src:'/img/actual/copycloud-retrieve.png',label:'Retrieve'},{src:'/img/actual/copycloud-about.png',label:'About'}]
+};
 type Props = {params: Promise<{slug: string}>};
 const getProject = (slug: string) => projects.find(w=>w.k===slug);
 export const dynamicParams = false;
