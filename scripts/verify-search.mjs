@@ -36,7 +36,7 @@ for(const url of projects){
   const html=await get(path);
   assert(html.includes('Anshdeep Singh'),path+' missing author');
   assert(html.includes(canonical+'/about#person'),path+' missing identity reference');
-  assert(html.includes('rel="canonical" href="'+url+'"')||html.includes('href="'+url+'" rel="canonical"')||new RegExp('<link(?=[^>]*rel=["\\\\']canonical["\\\\'])(?=[^>]*href=["\\\\']'+url.replaceAll('/','\\\\/')+'["\\\\'])[^>]*>').test(html),path+' missing canonical URL');
+  assert(html.includes('rel="canonical" href="'+url+'"') || html.includes('href="'+url+'" rel="canonical"'),path+' missing canonical URL');
   assert(data(html).some(x=>x['@id']===url+'#project'),path+' missing structured project data');
 }
 console.log('Search discoverability verified: '+projects.length+' linked project pages, Person/ProfilePage schema, canonical links, sitemap and OAI-SearchBot accessibility at '+base);
