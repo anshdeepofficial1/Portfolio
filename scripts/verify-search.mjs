@@ -18,8 +18,9 @@ const projects=urls.filter(u=>u.startsWith(canonical+'/projects/'));
 assert(projects.length>=17,'Expected at least 17 project pages in sitemap');
 for(const path of ['/about','/','/editing','/work'])assert(urls.includes(canonical+path),path+' missing in sitemap');
 function data(html){return [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));}
+function hasCanonical(html, url){return [...html.matchAll(/<link\b[^>]*>/gi)].some(x=>/\brel=["']canonical["']/i.test(x[0]) && x[0].includes('href="'+url+'"'));}
 const home=await get('/');
-assert(home.includes('rel="canonical" href="'+canonical+'/"')||home.includes('href="'+canonical+'/" rel="canonical"'),'Homepage canonical missing');
+assert(hasCanonical(home,canonical+'/'),'Homepage canonical missing');
 assert(data(home).some(x=>(x['@type']==='WebSite' && x.name==='Anshdeep Singh') || x['@graph']?.some(y=>y['@type']==='WebSite' && y.name==='Anshdeep Singh')),'Homepage WebSite identity missing');
 const about=await get('/about');
 const profile=data(about).find(x=>x['@type']==='ProfilePage');
@@ -36,7 +37,7 @@ for(const url of projects){
   const html=await get(path);
   assert(html.includes('Anshdeep Singh'),path+' missing author');
   assert(html.includes(canonical+'/about#person'),path+' missing identity reference');
-  assert(html.includes('rel="canonical" href="'+url+'"') || html.includes('href="'+url+'" rel="canonical"'),path+' missing canonical URL');
+  assert(hasCanonical(html,url),path+' missing canonical URL');
   assert(data(html).some(x=>x['@id']===url+'#project'),path+' missing structured project data');
 }
 console.log('Search discoverability verified: '+projects.length+' linked project pages, Person/ProfilePage schema, canonical links, sitemap and OAI-SearchBot accessibility at '+base);
