@@ -482,7 +482,7 @@ const android:Work={...byKey('anidash'),name:'AniDash Android',href:'https://git
   previewLabel:'Android app gallery',features:['Native Android anime browsing','Continue Watching and downloads','Anime and manga library','Optional AniList integration']
 };
 const zyloWeb:Work={...byKey('zylo'),k:'zylo-web',name:'ZYLO Website',
-  cat:'Movie and series web companion',fil:'web',img:'/img/actual/zylo.jpg',
+  cat:'Movie and series web companion',fil:'web',img:'/img/actual/zylo-web-cover.svg',
   href:'https://zyloweb.vercel.app/',go:'zyloweb.vercel.app',
   desc:'The web companion to ZYLO, for discovering movies and series through a cinematic responsive interface.',
   short:'Cinematic web companion for browsing movies and series.',
